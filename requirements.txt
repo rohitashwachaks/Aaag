@@ -1,0 +1,61 @@
+# ============================================================
+# Kilauea Volcano Eruption Forecasting
+# Python Dependencies
+# ============================================================
+
+# Core Data Science
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.10.0
+
+# Data Fetching
+requests>=2.31.0
+aiohttp>=3.9.0
+httpx>=0.26.0
+
+# Seismological Data (IRIS/FDSN)
+obspy>=1.4.0
+
+# Time Series Modeling
+statsmodels>=0.14.0          # ARIMA/SARIMA
+prophet>=1.1.5               # Facebook Prophet
+scikit-learn>=1.3.0          # Feature engineering, preprocessing
+
+# Deep Learning (LSTM)
+tensorflow>=2.13.0
+keras>=2.13.0
+
+# Gradient Boosting (for anomaly detection)
+xgboost>=2.0.0
+lightgbm>=4.1.0
+
+# Visualization
+plotly>=5.18.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+folium>=0.15.0               # Interactive maps
+
+# Dashboard
+streamlit>=1.29.0
+streamlit-folium>=0.17.0
+streamlit-autorefresh>=1.0.1
+
+# Configuration & Utilities
+pyyaml>=6.0
+python-dotenv>=1.0.0
+loguru>=0.7.0
+tqdm>=4.66.0
+joblib>=1.3.0
+
+# Data Storage
+pyarrow>=14.0.0              # Parquet support
+h5py>=3.10.0                 # HDF5 for model weights
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+
+# Notebooks
+jupyter>=1.0.0
+ipykernel>=6.26.0
+nbformat>=5.9.0

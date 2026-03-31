@@ -1,3 +1,14 @@
+# Project-specific data files
+data/raw/*
+data/cache/*
+data/processed/*.parquet
+data/processed/*.pkl
+data/processed/*.h5
+!data/raw/.gitkeep
+!data/cache/.gitkeep
+!data/processed/.gitkeep
+.streamlit/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

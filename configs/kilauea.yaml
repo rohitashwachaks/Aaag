@@ -1,0 +1,172 @@
+# ============================================================
+# Kilauea Volcano Monitoring Configuration
+# ============================================================
+
+volcano:
+  name: "Kilauea"
+  id: "vnum333080"          # USGS Volcano Number
+  latitude: 19.421
+  longitude: -155.287
+  elevation_m: 1222
+  location: "Hawaii Big Island, USA"
+  vei_typical: [0, 1, 2]
+  monitoring_network: "HVO"  # Hawaiian Volcano Observatory
+
+# Bounding box for data queries
+bbox:
+  min_lat: 18.9
+  max_lat: 19.9
+  min_lon: -155.8
+  max_lon: -154.8
+  radius_km: 50             # for radial queries
+
+# ============================================================
+# Data Sources
+# ============================================================
+data_sources:
+  # USGS Earthquake Catalog (FDSN)
+  seismicity:
+    base_url: "https://earthquake.usgs.gov/fdsnws/event/1/query"
+    format: "geojson"
+    min_magnitude: 0.5
+    max_depth_km: 30
+    # Kilauea local network uses HV network code
+
+  # IRIS/FDSN seismic waveforms & tilt
+  iris_fdsn:
+    base_url: "https://service.iris.edu/fdsnws"
+    network: "HV"            # Hawaii Volcano network
+    station_tilt: ["OUTD", "UWEV", "MLES", "AHUD", "PUHI"]
+    station_seismic: ["NPOC", "RIMD", "JOKA", "SBL", "HAT"]
+
+  # UNAVCO GPS/Geodetic data
+  gps_geodetic:
+    base_url: "https://data.unavco.org/archive/gnss/products/position"
+    # Key GPS stations near Kilauea summit
+    stations: ["UWEV", "CRIM", "BYRL", "MLPM", "HOVL", "KOSM"]
+    products: "pbo_pos"
+
+  # USGS Volcano API - VHP monitoring
+  usgs_vhp:
+    base_url: "https://volcanoes.usgs.gov/vsc/api/volcanoApi"
+    volcano_code: "kil"
+
+  # SO2 Emission data (TOMS/OMI satellite)
+  so2_emissions:
+    # HVO publishes SO2 flux data
+    hvo_url: "https://hvo.wr.usgs.gov/kilauea/update/archive/"
+    # NASA EARTHDATA / OMI for satellite SO2
+    earthdata_url: "https://disc.gsfc.nasa.gov/"
+
+  # NOAA for barometric pressure / weather
+  noaa_weather:
+    station_id: "PHTO"       # Hilo International Airport
+    base_url: "https://api.weather.gov/stations"
+
+# ============================================================
+# Historical Eruption Catalog
+# ============================================================
+eruption_catalog:
+  # Major recent eruptions for training labels
+  events:
+    - name: "2018 Lower East Rift Zone (LERZ)"
+      start: "2018-05-03"
+      end: "2018-09-05"
+      vei: 3
+      type: "effusive + explosive"
+    - name: "2020 Summit Eruption"
+      start: "2020-12-20"
+      end: "2021-05-23"
+      vei: 1
+      type: "effusive"
+    - name: "2021 Summit Eruption"
+      start: "2021-09-29"
+      end: "2021-12-22"
+      vei: 1
+      type: "effusive"
+    - name: "2022 Summit Eruption"
+      start: "2022-01-05"
+      end: "2022-12-09"
+      vei: 1
+      type: "effusive"
+    - name: "2023 Summit Eruption"
+      start: "2023-01-05"
+      end: "2023-09-16"
+      vei: 1
+      type: "effusive"
+    - name: "2023-2024 Summit Eruption"
+      start: "2023-09-10"
+      end: "2024-03-16"
+      vei: 1
+      type: "effusive"
+
+# ============================================================
+# Modeling Configuration
+# ============================================================
+modeling:
+  # Time windows
+  history_days: 730          # 2 years of historical data for training
+  forecast_horizon_days: 7   # predict 7 days ahead
+  update_interval_hours: 6   # refresh data every 6 hours
+
+  # Feature windows (rolling statistics)
+  feature_windows: [1, 3, 7, 14, 30]
+
+  # Alert thresholds
+  alert_thresholds:
+    low: 0.25
+    moderate: 0.50
+    high: 0.75
+    very_high: 0.90
+
+  # ARIMA parameters
+  arima:
+    order: [2, 1, 2]
+    seasonal_order: [1, 1, 1, 7]
+
+  # Prophet parameters
+  prophet:
+    changepoint_prior_scale: 0.05
+    seasonality_prior_scale: 10.0
+    seasonality_mode: "multiplicative"
+    yearly_seasonality: true
+    weekly_seasonality: true
+
+  # LSTM parameters
+  lstm:
+    sequence_length: 30
+    hidden_units: [64, 32]
+    dropout_rate: 0.2
+    learning_rate: 0.001
+    epochs: 100
+    batch_size: 32
+
+  # Ensemble weights
+  ensemble:
+    arima_weight: 0.25
+    prophet_weight: 0.35
+    lstm_weight: 0.40
+
+# ============================================================
+# Dashboard Configuration
+# ============================================================
+dashboard:
+  title: "Kilauea Eruption Forecasting System"
+  subtitle: "Advanced Time Series Monitoring & Prediction"
+  update_interval_seconds: 300    # auto-refresh every 5 min
+  map_center: [19.421, -155.287]
+  map_zoom: 10
+
+  color_scheme:
+    background: "#0e1117"
+    accent: "#ff4b4b"
+    success: "#00cc88"
+    warning: "#ffcc00"
+    info: "#4b9fff"
+    lava: "#FF4500"
+
+  alert_colors:
+    normal: "#00cc88"
+    advisory: "#ffcc00"
+    watch: "#ff8800"
+    warning: "#ff0000"
